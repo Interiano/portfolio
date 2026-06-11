@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Julio Interiano — AWS Cloud Engineer</title>
+<meta name="description" content="AWS Cloud Engineer. CCP certified. Building serverless systems in public — two live projects on AWS.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+
+<!-- ambient blobs -->
+<div class="blob b1"></div>
+<div class="blob b2"></div>
+
+<!-- scroll-etched circuit network -->
+<div class="bg-net" aria-hidden="true">
+<svg viewBox="0 0 1440 2400" preserveAspectRatio="xMidYMin slice">
+  <defs>
+    <linearGradient id="wiregrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4F46E5"/>
+      <stop offset="1" stop-color="#06B6D4"/>
+    </linearGradient>
+  </defs>
+
+  <!-- ghost layer: full circuit, barely visible, so the etch has a destiny -->
+  <g class="ghost">
+    <path d="M100 160 L420 160 L520 260 L1180 260"/>
+    <path d="M420 160 L420 420 L520 520 L760 520"/>
+    <path d="M1180 260 L1180 560 L1080 660 L1080 900 L520 900"/>
+    <path d="M760 520 L860 620 L860 900"/>
+    <path d="M520 900 L520 1320 L620 1420 L1020 1420 L1020 1740"/>
+    <path d="M1020 1740 L920 1840 L420 1840 L420 2140 L520 2240 L860 2240"/>
+  </g>
+
+  <!-- live traces, etched by scroll -->
+  <path class="wire" data-stage="0" d="M100 160 L420 160 L520 260 L1180 260"/>
+  <path class="wire" data-stage="0" d="M420 160 L420 420 L520 520 L760 520"/>
+  <path class="wire" data-stage="1" d="M1180 260 L1180 560 L1080 660 L1080 900 L520 900"/>
+  <path class="wire" data-stage="1" d="M760 520 L860 620 L860 900"/>
+  <path class="wire" data-stage="2" d="M520 900 L520 1320 L620 1420 L1020 1420 L1020 1740"/>
+  <path class="wire" data-stage="3" d="M1020 1740 L920 1840 L420 1840 L420 2140 L520 2240 L860 2240"/>
+
+  <!-- node pads: blue squares, glow brighter when their stage completes -->
+  <g class="pads" data-stage="0">
+    <rect x="84" y="144" width="32" height="32" rx="8"/>
+    <rect x="406" y="146" width="28" height="28" rx="7"/>
+    <rect x="744" y="504" width="32" height="32" rx="8"/>
+    <rect x="1164" y="244" width="32" height="32" rx="8"/>
+  </g>
+  <g class="pads" data-stage="1">
+    <rect x="1066" y="646" width="28" height="28" rx="7"/>
+    <rect x="846" y="606" width="28" height="28" rx="7"/>
+    <rect x="504" y="884" width="32" height="32" rx="8"/>
+  </g>
+  <g class="pads" data-stage="2">
+    <rect x="606" y="1406" width="28" height="28" rx="7"/>
+    <rect x="1004" y="1724" width="32" height="32" rx="8"/>
+  </g>
+  <g class="pads" data-stage="3">
+    <rect x="906" y="1826" width="28" height="28" rx="7"/>
+    <rect x="844" y="2224" width="32" height="32" rx="8"/>
+  </g>
+
+  <!-- data pulses: travel the traces once they're live -->
+  <g class="pulses" data-stage="0">
+    <rect x="-5" y="-5" width="10" height="10" rx="2">
+      <animateMotion dur="5s" repeatCount="indefinite" path="M100 160 L420 160 L520 260 L1180 260"/>
+    </rect>
+  </g>
+  <g class="pulses" data-stage="1">
+    <rect x="-5" y="-5" width="10" height="10" rx="2">
+      <animateMotion dur="6s" repeatCount="indefinite" path="M1180 260 L1180 560 L1080 660 L1080 900 L520 900"/>
+    </rect>
+  </g>
+  <g class="pulses" data-stage="2">
+    <rect x="-5" y="-5" width="10" height="10" rx="2">
+      <animateMotion dur="6s" repeatCount="indefinite" path="M520 900 L520 1320 L620 1420 L1020 1420 L1020 1740"/>
+    </rect>
+  </g>
+  <g class="pulses" data-stage="3">
+    <rect x="-5" y="-5" width="10" height="10" rx="2">
+      <animateMotion dur="6s" repeatCount="indefinite" path="M1020 1740 L920 1840 L420 1840 L420 2140 L520 2240 L860 2240"/>
+    </rect>
+  </g>
+</svg>
+</div>
+
+<nav>
+  <div class="nav-in">
+    <a class="nav-name" href="#top">Julio Interiano</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#journey">Journey</a>
+      <a href="https://github.com/Interiano" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/julio-interiano-80b089122" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn btn-ink" href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+<div class="wrap">
+
+  <!-- HERO -->
+  <header class="hero">
+    <h1>Julio Interiano</h1>
+    <p class="lead">AWS Cloud Practitioner</p>
+  </header>
+
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-grid">
+      <div class="about-text">
+        <div class="sec-head reveal">
+          <div class="sec-tag">About</div>
+          <h2>From the bar to the cloud.</h2>
+        </div>
+        <p class="about-copy reveal">I spent years running the bar program at a luxury hotel — a job where every night is live production, the details decide everything, and nothing ships late. In February 2026 I bet on myself and went all in on cloud engineering.</p>
+    <p class="about-copy reveal">Since then: AWS Certified Cloud Practitioner, two serverless systems designed and deployed on AWS, and every step of the journey documented in public. I learn by building, debug by reading, and write everything down — the same discipline that ran a bar now runs my infrastructure.</p>
+    <p class="about-copy reveal">Next milestone: the Solutions Architect Associate exam in July. After that — a team to build with.</p>
+      </div>
+      <img class="about-photo reveal" src="profile.jpg" alt="Julio Interiano">
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="sec-head reveal">
+      <div class="sec-tag">Live projects</div>
+      <h2>Projects</h2>
+    </div>
+    <div class="bento">
+      <div class="cell span-7 reveal">
+        <div class="top-line"></div>
+        <div class="live-pill"><span class="dot"></span>Live in production</div>
+        <h3>Zero-To-Hero — Serverless Habit Tracker</h3>
+        <p>A full CRUD application built from scratch: three Python Lambda functions behind API Gateway, DynamoDB with composite keys for per-user queries, and a frontend served globally through CloudFront with Origin Access Control. Designed, built, debugged, and deployed end to end.</p>
+        <div class="tags">
+          <span class="tag">Lambda</span><span class="tag">API Gateway</span><span class="tag">DynamoDB</span>
+          <span class="tag">S3</span><span class="tag">CloudFront</span><span class="tag">IAM</span><span class="tag">Python</span>
+        </div>
+        <div class="links">
+          <a href="https://d3ihrr4k39rrr.cloudfront.net" target="_blank" rel="noopener">Open the app ↗</a>
+          <a href="https://github.com/Interiano/zero-to-hero" target="_blank" rel="noopener">Source ↗</a>
+        </div>
+      </div>
+
+      <div class="cell span-5 reveal">
+        <div class="top-line"></div>
+        <div class="live-pill"><span class="dot"></span>Runs itself daily at 9am</div>
+        <h3>A Bot That Job-Hunts For Me</h3>
+        <p>While I study, this event-driven pipeline works. Every morning it scans the job market, remembers what it's already seen, and emails me only the new postings — no duplicates, no noise, no servers. EventBridge wakes a Lambda, DynamoDB's 3-day TTL handles the memory, SES delivers the goods.</p>
+        <div class="tags">
+          <span class="tag">EventBridge</span><span class="tag">Lambda</span><span class="tag">DynamoDB TTL</span>
+          <span class="tag">SES</span>
+        </div>
+        <div class="links">
+          <a href="https://github.com/Interiano/job-alert-system" target="_blank" rel="noopener">Source ↗</a>
+        </div>
+      </div>
+
+      <div class="cell span-4 reveal">
+        <h3>AWS Certified</h3>
+        <p>Cloud Practitioner — May 2026. Solutions Architect Associate exam scheduled July 2026.</p>
+      </div>
+
+      <div class="cell span-4 reveal">
+        <h3>Currently shipping</h3>
+        <p>Cloud Resume Challenge: tests, infrastructure as code, and a CI/CD pipeline with GitHub Actions — turning the prototype into a production-grade deployment.</p>
+        <div class="tags"><span class="tag">IaC</span><span class="tag">GitHub Actions</span><span class="tag">CI/CD</span></div>
+      </div>
+
+      <div class="cell span-4 reveal">
+        <h3>Next up</h3>
+        <p>Zero-To-Hero V2 — Cognito authentication, SNS notifications, Terraform, and a three-tier architecture. Locked in for post-certification.</p>
+        <div class="tags"><span class="tag">Cognito</span><span class="tag">Terraform</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JOURNEY -->
+  <section id="journey">
+    <div class="sec-head reveal">
+      <div class="sec-tag">Zero → Hero</div>
+      <h2>Zero to Cloud Engineer in 180 days.</h2>
+    </div>
+    <div class="tl">
+      <div class="tl-item reveal">
+        <div class="tl-date">February 2026</div>
+        <h3>Day 1 — All in</h3>
+        <p>Left a luxury hotel career to chase the cloud full-time. Linux, networking fundamentals, and a self-built EC2 lab from day one.</p>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-date">May 2026</div>
+        <h3>AWS Certified Cloud Practitioner — passed 🎉</h3>
+        <p>First boss defeated, ahead of schedule. Three months earlier I couldn't tell you what a VPC was. The momentum from this one carried everything after it.</p>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-date">June 2026</div>
+        <h3>First project live — Zero-To-Hero Habit Tracker</h3>
+        <p>Embarrassingly simple. Gloriously deployed. A full CRUD app on Lambda, DynamoDB, and CloudFront that I built, broke, debugged, and shipped myself — and it's still running. Everyone has a first project; this one's mine.</p>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-date">June 2026</div>
+        <h3>The 9 AM Bot — my first real system</h3>
+        <p>Every morning at 9:00 sharp, it clocks in without me: scans the job market, remembers everything it's already seen, and emails me only what's new. Serverless, self-running, and it has never once asked for a day off.</p>
+      </div>
+      <div class="tl-item future reveal">
+        <div class="tl-date">July 2026</div>
+        <h3>Solutions Architect Associate exam</h3>
+        <p>Deep in exam prep — architecture patterns, security, and cost optimization across the full AWS service catalog.</p>
+      </div>
+      <div class="tl-item future reveal">
+        <div class="tl-date">August 2026</div>
+        <h3>Day 180 — Sky is the limit</h3>
+        <p>The 180-day sprint ends where the real climb begins. More builds, more systems, more story to tell — this timeline keeps growing.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-card reveal">
+      <div class="glow"></div>
+      <h2>Let's talk cloud.</h2>
+      <p>I'm seeking a cloud engineering role where I can keep building. If you're hiring, or you'd like to talk AWS architecture — say hello.</p>
+      <div class="hero-cta">
+        <a class="btn btn-grad" href="mailto:interiano88.julio@gmail.com">Email me</a>
+        <a class="btn btn-ghost" style="border-color:#fff;color:#fff" href="https://www.linkedin.com/in/julio-interiano-80b089122" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+</main>
+
+<script src="app.js" defer></script>
+</body>
+</html>
