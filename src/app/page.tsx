@@ -40,10 +40,24 @@ export default function Page() {
           </BlurFade>
           <BlurFade delay={BLUR_FADE_DELAY * 4}>
             <div className="prose max-w-full text-pretty font-sans leading-relaxed text-muted-foreground dark:prose-invert">
-              <Markdown>
+              <Markdown
+                components={{
+                  a: ({ href, children }) => (
+                    <a className="text-brand font-medium underline underline-offset-4" href={href} target="_blank" rel="noopener noreferrer">{children}</a>
+                  ),
+                }}
+              >
                 {DATA.summary}
               </Markdown>
             </div>
+            <dl className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+              {DATA.highlights.map((h) => (
+                <div key={h.label} className="flex flex-col-reverse justify-end gap-1 rounded-xl border p-4">
+                  <dt className="text-xs leading-snug text-muted-foreground">{h.label}</dt>
+                  <dd className="text-2xl font-bold leading-none tabular-nums text-brand">{h.value}</dd>
+                </div>
+              ))}
+            </dl>
           </BlurFade>
         </div>
       </section>
