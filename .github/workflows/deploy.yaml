@@ -14,7 +14,7 @@ permissions:
 env:
   # Not secrets: these are names, and only the approved job below can use the role.
   AWS_REGION: us-east-1 # where the bucket is
-  ROLE_ARN: FILL-IN-ROLE-ARN
+  ROLE_ARN: arn:aws:iam::343253677879:role/portfolio-github-deploy
   SITE_BUCKET: juliointeriano.cloud
   DISTRIBUTION_ID: E3JV9Q1162NRLL
 
