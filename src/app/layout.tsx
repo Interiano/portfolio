@@ -4,22 +4,24 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { DATA } from "@/data/resume";
 import { cn } from "@/lib/utils";
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import "./backdrop.css";
 import "./brand.css";
 import { Backdrop } from "@/components/backdrop";
 
-const geist = Geist({
-  subsets: ["latin"],
+// Fonts are kept in the project, so a build never depends on a download.
+const geist = localFont({
+  src: "../fonts/geist.woff2",
   variable: "--font-sans",
-  weight: ["400", "500", "600", "700"],
+  weight: "100 900",
 });
 
-const geistMono = Geist_Mono({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+const geistMono = localFont({
+  src: "../fonts/geist-mono.woff2",
   variable: "--font-mono",
+  weight: "100 900",
+  preload: false,
 });
 
 export const metadata: Metadata = {
