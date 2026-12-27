@@ -22,7 +22,7 @@ export default function Page() {
           <div className="gap-2 gap-y-6 flex flex-col md:flex-row justify-between">
             <div className="gap-2 flex flex-col order-2 md:order-1">
               <Intro delay={BLUR_FADE_DELAY} />
-              <BlurFade delay={BLUR_FADE_DELAY * 2}><a href="#journey" className="mt-2 inline-flex items-center gap-2 border rounded-xl px-4 h-8 text-sm font-medium w-fit ring-2 ring-border/20"><span className="blink size-2 rounded-full bg-signal" />Day <Today /> of zero to cloud</a></BlurFade>
+              <BlurFade delay={BLUR_FADE_DELAY * 2}><a href="#journey" className="mt-2 inline-flex items-center gap-2 border rounded-xl px-4 h-8 text-sm font-medium w-fit ring-2 ring-border/20"><span className="blink size-2 rounded-full bg-signal" />Day <Today /> of Zero-To-Cloud</a></BlurFade>
             </div>
             <BlurFade delay={BLUR_FADE_DELAY} className="order-1 md:order-2">
               <Avatar className="size-24 md:size-32 border rounded-full shadow-lg ring-4 ring-muted">

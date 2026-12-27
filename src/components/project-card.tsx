@@ -8,7 +8,7 @@ import Link from "next/link";
 import { useState } from "react";
 import Markdown from "react-markdown";
 
-function ProjectImage({ src, alt }: { src: string; alt: string }) {
+function ProjectImage({ src, alt, featured }: { src: string; alt: string; featured?: boolean }) {
   const [imageError, setImageError] = useState(false);
 
   if (!src || imageError) {
@@ -19,7 +19,7 @@ function ProjectImage({ src, alt }: { src: string; alt: string }) {
     <img
       src={src}
       alt={alt}
-      className="w-full h-48 object-cover object-top"
+      className={cn("w-full h-48 object-cover object-top", featured && "sm:h-72")}
       onError={() => setImageError(true)}
     />
   );
@@ -39,6 +39,7 @@ interface Props {
     type: string;
     href: string;
   }[];
+  featured?: boolean;
   className?: string;
 }
 
@@ -52,6 +53,7 @@ export function ProjectCard({
   image,
   video,
   links,
+  featured,
   className,
 }: Props) {
   return (
@@ -78,7 +80,7 @@ export function ProjectCard({
               className="w-full h-48 object-cover"
             />
           ) : image ? (
-            <ProjectImage src={image} alt={title} />
+            <ProjectImage src={image} alt={title} featured={featured} />
           ) : (
             <div className="w-full h-48 bg-muted" />
           )}
