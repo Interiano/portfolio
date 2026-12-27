@@ -1,0 +1,55 @@
+/* Color scheme: all blue */
+:root {
+  --brand: #2563eb;        /* fills: certificates, latest day, active nav button, main button */
+  --brand-text: #1d4ed8;   /* small colored text on white */
+  --brand-lit: #60a5fa;    /* the glowing scroll light */
+  --bar: #0b1a3b;          /* nav bar */
+  --signal: #3b82f6;       /* blinking light */
+  --flicker: #2563eb;      /* background */
+}
+.dark { --brand-text: #60a5fa; --bar: #10244f; }
+
+.bg-brand { background-color: var(--brand); }
+.text-brand { color: var(--brand-text); }
+.bg-signal { background-color: var(--signal); }
+
+/* Nav bar */
+.nav-bar {
+  background: var(--bar);
+  border: 1px solid rgb(255 255 255 / 0.14);
+  box-shadow: 0 10px 30px -8px color-mix(in srgb, var(--bar) 65%, transparent), 0 2px 6px rgb(0 0 0 / 0.18);
+}
+.nav-btn { color: rgb(255 255 255 / 0.74); transition: background-color 0.25s, color 0.25s, box-shadow 0.25s; }
+.nav-btn:hover { color: #fff; background-color: rgb(255 255 255 / 0.14); }
+.nav-btn-on, .nav-btn-on:hover {
+  color: #fff;
+  background-color: var(--brand);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.25), 0 0 16px color-mix(in srgb, var(--brand-lit) 60%, transparent);
+}
+.nav-bar a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.nav-sep { width: 1px; height: 24px; align-self: center; background: rgb(255 255 255 / 0.22); }
+.nav-rail { position: absolute; inset: auto 0 6px; height: 3px; pointer-events: none; }
+.nav-lit {
+  position: absolute;
+  inset-block: 0;
+  border-radius: 3px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--brand-lit) 35%, transparent), var(--brand-lit));
+}
+.nav-lit::after {
+  content: "";
+  position: absolute;
+  right: -3px;
+  top: -2px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 8px 2px var(--brand-lit);
+}
+@media (prefers-reduced-motion: reduce) { .nav-btn { transition: none; } }
+.nav-btn button, .nav-btn button:hover, .nav-btn svg { color: inherit; background: transparent; }
+
+/* Nav clicks glide to the section */
+main section[id] { scroll-margin-top: 24px; }
+#hero { scroll-margin-top: 200px !important; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }

@@ -1,0 +1,91 @@
+name: Portfolio
+
+# Every change is built and checked. Changes on main then wait for approval
+# (the "production" environment) before they go live.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  # Not secrets: these are names, and only the approved job below can use the role.
+  AWS_REGION: us-west-2
+  ROLE_ARN: FILL-IN-ROLE-ARN
+  SITE_BUCKET: FILL-IN-BUCKET
+  DISTRIBUTION_ID: FILL-IN-DISTRIBUTION
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - name: Install
+        run: |
+          corepack enable
+          pnpm install --frozen-lockfile --ignore-scripts
+      - name: Build
+        run: pnpm build
+      - name: Check the built site
+        run: pnpm check
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: site
+          path: out
+          if-no-files-found: error
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: production
+      url: https://juliointeriano.cloud
+    concurrency:
+      group: production
+      cancel-in-progress: true # a newer change replaces one still waiting for approval
+    permissions:
+      contents: read
+      id-token: write # lets this job ask AWS for a one-hour login; no stored keys
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: site
+          path: out
+      - name: Log in to AWS
+        uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
+        with:
+          role-to-assume: ${{ env.ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+      # Pages go last, so visitors never get a page whose files are not there yet.
+      # Nothing is ever deleted from the bucket.
+      - name: Upload code and fonts
+        run: >
+          aws s3 cp out/_next "s3://$SITE_BUCKET/_next" --recursive --only-show-errors --exclude "*.map"
+          --cache-control "public, max-age=31536000, immutable"
+      - name: Upload pictures
+        run: >
+          aws s3 cp out "s3://$SITE_BUCKET" --recursive --only-show-errors
+          --exclude "*" --include "*.webp" --content-type image/webp
+          --cache-control "public, max-age=86400"
+      - name: Upload pages
+        run: >
+          aws s3 cp out "s3://$SITE_BUCKET" --recursive --only-show-errors
+          --exclude "*" --include "*.html" --content-type "text/html; charset=utf-8"
+          --cache-control "public, max-age=0, must-revalidate"
+      - name: Clear the CloudFront cache
+        run: |
+          id=$(aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION_ID" --paths "/*" --query Invalidation.Id --output text)
+          aws cloudfront wait invalidation-completed --distribution-id "$DISTRIBUTION_ID" --id "$id"
+      - name: Check the live site
+        run: |
+          curl -fsS --retry 5 --retry-all-errors --retry-delay 5 https://juliointeriano.cloud/ -o live.html
+          cmp live.html out/index.html && echo "The new version is live."

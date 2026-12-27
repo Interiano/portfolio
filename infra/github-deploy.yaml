@@ -1,0 +1,76 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Lets the portfolio's GitHub pipeline upload the site. No stored AWS keys.
+
+Parameters:
+  SiteBucket:
+    Type: String
+    Description: The S3 bucket that holds the portfolio (it contains styles.css and profile.jpg).
+    AllowedPattern: '[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]'
+  DistributionId:
+    Type: String
+    Description: The CloudFront distribution ID for juliointeriano.cloud (starts with E).
+    AllowedPattern: 'E[A-Z0-9]+'
+  RepoId:
+    Type: String
+    Description: The portfolio repository's permanent GitHub number.
+    Default: '1266720539'
+    AllowedPattern: '[0-9]+'
+  RepoName:
+    Type: String
+    Default: portfolio
+  Owner:
+    Type: String
+    Default: Interiano
+  OwnerId:
+    Type: String
+    Default: '20263409'
+
+Resources:
+  # AWS already trusts GitHub in this account: Barback's setup created that link,
+  # and an account can only have one. Deleting Barback's CI/CD stack would break this role too.
+  DeployRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: portfolio-github-deploy
+      Description: Used by the portfolio pipeline after a deployment is approved
+      MaxSessionDuration: 3600
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Federated: !Sub arn:${AWS::Partition}:iam::${AWS::AccountId}:oidc-provider/token.actions.githubusercontent.com
+            Action: sts:AssumeRoleWithWebIdentity
+            Condition:
+              StringEquals:
+                token.actions.githubusercontent.com:aud: sts.amazonaws.com
+                # Only this repository, and only a job in its approval-protected environment.
+                # Repositories made before July 15, 2026 send the name-only form; newer ones add
+                # permanent IDs. Both are listed so a later switch doesn't break the login.
+                token.actions.githubusercontent.com:sub:
+                  - !Sub repo:${Owner}/${RepoName}:environment:production
+                  - !Sub repo:${Owner}@${OwnerId}/${RepoName}@${RepoId}:environment:production
+      Policies:
+        - PolicyName: deploy-portfolio
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              # Add or replace files in the portfolio's bucket. No deleting.
+              - Effect: Allow
+                Action: s3:PutObject
+                Resource: !Sub arn:${AWS::Partition}:s3:::${SiteBucket}/*
+              # Clear the cached copies of this one site.
+              - Effect: Allow
+                Action:
+                  - cloudfront:CreateInvalidation
+                  - cloudfront:GetInvalidation
+                Resource: !Sub arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:distribution/${DistributionId}
+
+Outputs:
+  RoleArn:
+    Description: Send this to Herbie
+    Value: !GetAtt DeployRole.Arn
+  Bucket:
+    Value: !Ref SiteBucket
+  Distribution:
+    Value: !Ref DistributionId
