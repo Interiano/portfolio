@@ -2,7 +2,7 @@ import { Icons } from "@/components/icons";
 import { HomeIcon, BriefcaseBusiness, Award, FolderGit2, Route, Mail } from "lucide-react";
 export const DATA = {
   name: "Julio Interiano", initials: "JI", url: "https://juliointeriano.cloud",
-  description: "Julio Interiano, AWS Certified Solutions Architect. I design and build apps on AWS, and currently working as IT support.",
+  description: "Julio Interiano, AWS Certified Solutions Architect. I design and build apps on AWS, and currently work in IT support.",
   summary: "I build apps on AWS that solve problems I know firsthand. [Barback](https://barback.juliointeriano.cloud), my bar inventory app, uses AI to turn whatever is on the shelf into cocktail ideas.\n\nI spent a decade in hospitality before moving to the cloud in 2026. It taught me to stay calm under pressure and take care of people, and I bring both to IT support.\n\nThis site is a cloud project too. A pipeline builds and checks every change, then waits for my approval before it goes live.",
   avatarUrl: "./me.webp",
   skills: ["Lambda", "EC2", "DynamoDB", "S3", "VPC", "CloudFront", "Route 53", "API Gateway", "ACM", "IAM", "Cognito", "AWS SAM", "EventBridge", "SES", "CloudWatch", "Python", "Bash", "Linux", "Git and GitHub"],
