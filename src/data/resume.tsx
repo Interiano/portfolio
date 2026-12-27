@@ -3,16 +3,10 @@ import { HomeIcon, BriefcaseBusiness, Award, FolderGit2, Route, Mail } from "luc
 export const DATA = {
   name: "Julio Interiano", initials: "JI", url: "https://juliointeriano.cloud",
   description: "Julio Interiano, AWS Certified Solutions Architect. I design and build apps on AWS, and I'm currently working as IT support.",
-  summary: "I build apps on AWS that solve problems I know firsthand. [Barback](https://barback.juliointeriano.cloud), my bar inventory app, runs on 23 AWS resources, all written as code.\n\nI spent a decade in hospitality before moving to the cloud in 2026. It taught me to stay calm under pressure and take care of people, and I bring both to IT support.\n\nThis site is a cloud project too. A pipeline builds and checks every change, then waits for my approval before it goes live.",
-  highlights: [
-    { value: "2", label: "AWS certifications" },
-    { value: "2", label: "live apps on AWS" },
-    { value: "23", label: "AWS resources as code" },
-    { value: "0", label: "stored keys in my pipeline" },
-  ],
+  summary: "I build apps on AWS that solve problems I know firsthand. [Barback](https://barback.juliointeriano.cloud), my bar inventory app, lets staff count stock and the owner send the order with one button.\n\nI spent a decade in hospitality before moving to the cloud in 2026. It taught me to stay calm under pressure and take care of people, and I bring both to IT support.\n\nThis site is a cloud project too. A pipeline builds and checks every change, then waits for my approval before it goes live.",
   avatarUrl: "./me.webp",
   skills: ["Lambda", "EC2", "DynamoDB", "S3", "VPC", "CloudFront", "Route 53", "API Gateway", "ACM", "IAM", "Cognito", "AWS SAM", "EventBridge", "SES", "CloudWatch", "Python", "Bash", "Linux", "Git and GitHub"],
-  navbar: [ { href: "#hero", icon: HomeIcon, label: "Home" }, { href: "#work", icon: BriefcaseBusiness, label: "Work" }, { href: "#certifications", icon: Award, label: "Certifications" }, { href: "#projects", icon: FolderGit2, label: "Projects" }, { href: "#journey", icon: Route, label: "Journey" }, { href: "#contact", icon: Mail, label: "Contact" } ],
+  navbar: [ { href: "#hero", icon: HomeIcon, label: "Home" }, { href: "#certifications", icon: Award, label: "Certifications" }, { href: "#work", icon: BriefcaseBusiness, label: "Work" }, { href: "#projects", icon: FolderGit2, label: "Projects" }, { href: "#journey", icon: Route, label: "Journey" }, { href: "#contact", icon: Mail, label: "Contact" } ],
   contact: { email: "interiano88.julio@gmail.com", social: {
     GitHub: { name: "GitHub", url: "https://github.com/Interiano", icon: Icons.github, navbar: true },
     LinkedIn: { name: "LinkedIn", url: "https://www.linkedin.com/in/julio-interiano-80b089122", icon: Icons.linkedin, navbar: true },

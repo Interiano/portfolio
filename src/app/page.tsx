@@ -50,35 +50,17 @@ export default function Page() {
                 {DATA.summary}
               </Markdown>
             </div>
-            <dl className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
-              {DATA.highlights.map((h) => (
-                <div key={h.label} className="flex flex-col-reverse justify-end gap-1 rounded-xl border p-4">
-                  <dt className="text-xs leading-snug text-muted-foreground">{h.label}</dt>
-                  <dd className="text-2xl font-bold leading-none tabular-nums text-brand">{h.value}</dd>
-                </div>
-              ))}
-            </dl>
-          </BlurFade>
-        </div>
-      </section>
-      <section id="work">
-        <div className="flex min-h-0 flex-col gap-y-6">
-          <BlurFade delay={BLUR_FADE_DELAY * 5}>
-            <h2 className="text-xl font-bold">Work Experience</h2>
-          </BlurFade>
-          <BlurFade delay={BLUR_FADE_DELAY * 6}>
-            <WorkSection />
           </BlurFade>
         </div>
       </section>
       <section id="certifications">
         <div className="flex min-h-0 flex-col gap-y-6">
-          <BlurFade delay={BLUR_FADE_DELAY * 7}>
+          <BlurFade delay={BLUR_FADE_DELAY * 5}>
             <h2 className="text-xl font-bold">Certifications</h2>
           </BlurFade>
           <div className="flex flex-col gap-8">
             {DATA.certifications.map((c, index) => (
-              <BlurFade key={c.school} delay={BLUR_FADE_DELAY * 8 + index * 0.05}>
+              <BlurFade key={c.school} delay={BLUR_FADE_DELAY * 6 + index * 0.05}>
                 <div className="flex items-center gap-x-3 justify-between">
                   <div className="flex items-center gap-x-3 flex-1 min-w-0">
                     <div className="size-8 md:size-10 border rounded-full shadow ring-2 ring-border bg-brand text-white flex-none grid place-items-center"><Award className="size-4 md:size-5" aria-hidden /></div>
@@ -92,6 +74,16 @@ export default function Page() {
               </BlurFade>
             ))}
           </div>
+        </div>
+      </section>
+      <section id="work">
+        <div className="flex min-h-0 flex-col gap-y-6">
+          <BlurFade delay={BLUR_FADE_DELAY * 7}>
+            <h2 className="text-xl font-bold">Work Experience</h2>
+          </BlurFade>
+          <BlurFade delay={BLUR_FADE_DELAY * 8}>
+            <WorkSection />
+          </BlurFade>
         </div>
       </section>
       <section id="skills">
