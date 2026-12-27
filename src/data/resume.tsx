@@ -3,7 +3,7 @@ import { HomeIcon, BriefcaseBusiness, Award, FolderGit2, Route, Mail } from "luc
 export const DATA = {
   name: "Julio Interiano", initials: "JI", url: "https://juliointeriano.cloud",
   description: "Julio Interiano, AWS Certified Solutions Architect. I design and build apps on AWS, and I'm currently working as IT support.",
-  summary: "I build apps on AWS that solve problems I know firsthand. [Barback](https://barback.juliointeriano.cloud), my bar inventory app, lets staff count stock and the owner send the order with one button.\n\nI spent a decade in hospitality before moving to the cloud in 2026. It taught me to stay calm under pressure and take care of people, and I bring both to IT support.\n\nThis site is a cloud project too. A pipeline builds and checks every change, then waits for my approval before it goes live.",
+  summary: "I build apps on AWS that solve problems I know firsthand. [Barback](https://barback.juliointeriano.cloud), my bar inventory app, uses AI to turn whatever is on the shelf into cocktail ideas.\n\nI spent a decade in hospitality before moving to the cloud in 2026. It taught me to stay calm under pressure and take care of people, and I bring both to IT support.\n\nThis site is a cloud project too. A pipeline builds and checks every change, then waits for my approval before it goes live.",
   avatarUrl: "./me.webp",
   skills: ["Lambda", "EC2", "DynamoDB", "S3", "VPC", "CloudFront", "Route 53", "API Gateway", "ACM", "IAM", "Cognito", "AWS SAM", "EventBridge", "SES", "CloudWatch", "Python", "Bash", "Linux", "Git and GitHub"],
   navbar: [ { href: "#hero", icon: HomeIcon, label: "Home" }, { href: "#certifications", icon: Award, label: "Certifications" }, { href: "#work", icon: BriefcaseBusiness, label: "Work" }, { href: "#projects", icon: FolderGit2, label: "Projects" }, { href: "#journey", icon: Route, label: "Journey" }, { href: "#contact", icon: Mail, label: "Contact" } ],
@@ -18,10 +18,11 @@ export const DATA = {
     "featured": true,
     "href": "https://barback.juliointeriano.cloud",
     "dates": "November 2026",
-    "description": "Built for the job I know best. Staff count stock against par levels, and the owner sends the order with one button. Every AWS resource is written as code.\n\n**Design choice:** the storage bucket is private, so visitors only reach the app through CloudFront.",
+    "description": "Built for the job I know best. Staff count stock against par levels. Then an AI bartender asks what the guest likes and builds a cocktail from the bottles the bar has on hand.\n\n**Design choice:** the storage bucket is private, so visitors only reach the app through CloudFront.",
     "technologies": [
       "React",
       "AWS SAM",
+      "Bedrock",
       "Cognito",
       "API Gateway",
       "Lambda",
